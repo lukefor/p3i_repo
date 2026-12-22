@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Home rows for JellyCon, modelled on the Jellyfin Roku app's home screen (sizes, colours and texts are from its source) -->
+<includes>
+	<include name="JellyConRow">
+		<param name="item_width">484</param>
+		<param name="art">$VAR[JellyConWideArtVar]</param>
+		<definition>
+			<control type="group" id="$PARAM[list_id]666">
+				<top>80</top>
+				<height>90</height>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
+				<control type="label">
+					<left>68</left>
+					<right>400</right>
+					<height>90</height>
+					<aligny>center</aligny>
+					<font>font37</font>
+					<label>$PARAM[header]</label>
+					<shadowcolor>text_shadow</shadowcolor>
+				</control>
+				<control type="label">
+					<right>106</right>
+					<width>280</width>
+					<height>90</height>
+					<align>right</align>
+					<aligny>center</aligny>
+					<font>font37</font>
+					<label>$INFO[Container($PARAM[list_id]).CurrentItem] of $INFO[Container($PARAM[list_id]).NumItems]</label>
+					<shadowcolor>text_shadow</shadowcolor>
+					<visible>Control.HasFocus($PARAM[list_id])</visible>
+				</control>
+			</control>
+			<include content="BusyListSpinner">
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="posy" value="250"/>
+			</include>
+			<control type="fixedlist" id="$PARAM[list_id]">
+				<left>58</left>
+				<top>146</top>
+				<right>0</right>
+				<height>439</height>
+				<orientation>horizontal</orientation>
+				<focusposition>0</focusposition>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<preloaditems>2</preloaditems>
+				<resetonrefresh>true</resetonrefresh>
+				<onleft>9000</onleft>
+				<onright>$PARAM[list_id]</onright>
+				<onback>SetFocus($PARAM[list_id],0,absolute)</onback>
+				<onclick condition="!Container($PARAM[list_id]).ListItem.IsFolder">Action(Info)</onclick>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
+				<itemlayout width="$PARAM[item_width]" height="351">
+					<include content="JellyConTile">
+						<param name="art" value="$PARAM[art]"/>
+						<param name="focused" value="false"/>
+					</include>
+				</itemlayout>
+				<focusedlayout width="$PARAM[item_width]" height="351">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<right>0</right>
+						<height>351</height>
+						<texture border="8" infill="false" colordiffuse="FFFF6867">buttons/thumbnail_focused.png</texture>
+						<visible>Control.HasFocus($PARAM[list_id])</visible>
+					</control>
+					<include content="JellyConTile">
+						<param name="art" value="$PARAM[art]"/>
+						<param name="focused" value="Control.HasFocus($PARAM[list_id])"/>
+					</include>
+				</focusedlayout>
+				<content target="videos" limit="25" browse="never">$PARAM[content_path]</content>
+			</control>
+		</definition>
+	</include>
+	<include name="JellyConTile">
+		<definition>
+			<control type="group">
+				<left>10</left>
+				<top>10</top>
+				<right>10</right>
+				<control type="image">
+					<height>261</height>
+					<texture colordiffuse="FF101420">colors/white.png</texture>
+				</control>
+				<control type="image">
+					<height>261</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true">$PARAM[art]</texture>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+					<control type="image">
+						<right>0</right>
+						<width>60</width>
+						<height>50</height>
+						<texture colordiffuse="FF6867FF">colors/white.png</texture>
+					</control>
+					<control type="image">
+						<right>14</right>
+						<top>9</top>
+						<width>32</width>
+						<height>32</height>
+						<texture>OverlayWatched.png</texture>
+					</control>
+				</control>
+				<control type="progress">
+					<top>253</top>
+					<height>8</height>
+					<texturebg colordiffuse="90000000">colors/white.png</texturebg>
+					<midtexture colordiffuse="FF6867FF">colors/white.png</midtexture>
+					<info>ListItem.PercentPlayed</info>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+				<control type="label">
+					<left>8</left>
+					<top>265</top>
+					<right>0</right>
+					<height>36</height>
+					<aligny>center</aligny>
+					<font>font25_title</font>
+					<label>$VAR[JellyConTitleVar]</label>
+					<scroll>$PARAM[focused]</scroll>
+				</control>
+				<control type="label">
+					<left>8</left>
+					<top>298</top>
+					<right>0</right>
+					<height>32</height>
+					<aligny>center</aligny>
+					<font>font23_narrow</font>
+					<textcolor>FF777777</textcolor>
+					<label>$VAR[JellyConSubtitleVar]</label>
+					<scroll>$PARAM[focused]</scroll>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<variable name="JellyConWideArtVar">
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.landscape))">$INFO[ListItem.Art(tvshow.landscape)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<variable name="JellyConTitleVar">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
+		<value>$INFO[ListItem.Title]</value>
+	</variable>
+	<variable name="JellyConSubtitleVar">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode,E]$INFO[ListItem.Title, - ]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(ListItem.Status,Continuing)">$INFO[ListItem.Year,, - Present]</value>
+		<value>$INFO[ListItem.Year]$INFO[ListItem.Mpaa, - ]</value>
+	</variable>
+</includes>

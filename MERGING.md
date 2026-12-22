@@ -1,0 +1,21 @@
+# skin.p3i.estuary.mod
+
+This branch is upstream's `omega/skin.p3i.estuary`, renamed, plus one commit:
+
+- Movies and TV shows home pages get JellyCon rows modelled on the Jellyfin Roku
+  app (`xml/Includes_JellyCon.xml`), and their menu items open JellyCon.
+- TV opens the guide, always on All channels, without the channel group row and
+  with channel logos.
+- Rows not used here are switched off with `condition="false"` in `Home.xml`;
+  the recently added channels row is back.
+
+To take a new p3i release:
+
+    git remote add upstream https://github.com/pannal/p3i_repo   # once
+    git fetch upstream
+    git merge upstream/master
+
+Git follows the rename. Expect a conflict on the `<addon id=... version=...>` line
+of `addon.xml` each time: keep this skin's id and name, take the new version plus
+`.1`. If git asks about a new file's location, accept the `skin.p3i.estuary.mod` path
+(`git add` it). `omega/zips` is untouched, so this skin is not published there.
