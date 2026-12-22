@@ -8,8 +8,8 @@ This branch is upstream's `omega/skin.p3i.estuary`, renamed, plus one commit:
   with channel logos.
 - The TV home page shows only recently watched channels, in the same style as the
   JellyCon rows, and the TV menu item uses the guide icon.
-- JellyCon episodes get Go to series and Go to season on the info screen instead of
-  the rating, fanart and artwork buttons.
+- JellyCon episodes show only Play, Go to series and Go to season on the info screen.
+  A button p3i adds there later needs `+ !$EXP[jellycon_episode]` in its visible param.
 - The TV guide's context menu leaves out Programme information, Find similar, Add
   timer and Navigate. With one entry left it runs at once; with none it plays the
   channel.
