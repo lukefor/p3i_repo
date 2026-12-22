@@ -8,6 +8,10 @@
 		<include>DefaultBackground</include>
 		<control type="group">
 			<animation effect="fade" start="100" end="0" time="200" tween="sine" condition="$EXP[infodialog_active]">Conditional</animation>
+			<include content="TopBar">
+				<param name="breadcrumbs_label" value="$VAR[BreadcrumbsPVRGuideVar]" />
+				<param name="sublabel" value="" />
+			</include>
 			<include content="BottomBar">
 				<param name="info_visible" value="true" />
 			</include>
@@ -17,7 +21,7 @@
 				<include>OpenClose_Right</include>
 				<include>Visible_Right</include>
 				<control type="group">
-					<top>140</top>
+					<top>91</top>
 					<depth>DepthContentPanel</depth>
 					<control type="image">
 						<left>0</left>
@@ -152,7 +156,7 @@
 							<param name="has_rulerdate_layout" value="false"/>
 							<param name="ruler_width" value="1400"/>
 							<param name="ruler_label_width" value="365"/>
-							<param name="channel_width" value="350"/>
+							<param name="channel_width" value="440"/>
 							<param name="scrollbar_top" value="47"/>
 						</include>
 						<include content="EpgGrid">
@@ -213,10 +217,6 @@
 				</control>
 			</control>
 			<include>PVRChannelNumberInput</include>
-			<include content="TopBar">
-				<param name="breadcrumbs_label" value="$VAR[BreadcrumbsPVRGuideVar]" />
-				<param name="sublabel" value="" />
-			</include>
 			<control type="group">
 				<include>MediaMenuCommon</include>
 				<include content="PVRSideBar">

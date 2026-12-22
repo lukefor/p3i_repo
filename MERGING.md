@@ -10,7 +10,7 @@ This branch is upstream's `omega/skin.p3i.estuary`, renamed, plus one commit:
   JellyCon rows, and the TV menu item uses the guide icon.
 - JellyCon episodes show only Play, Go to series and Go to season on the info screen.
   A button p3i adds there later needs `+ !$EXP[jellycon_episode]` in its visible param.
-- The TV guide fits 14 channels: shorter rows with the new/live and timer markers in
+- The TV guide fits 15 channels, with wider names: shorter rows with the new/live and timer markers in
   front of the title, and a smaller details panel (episode next to the title, no
   genre, three description lines). Dates and times use the normal text colour.
 - The TV guide's context menu leaves out Programme information, Find similar, Add

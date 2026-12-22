@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.p3i.estuary.mod" version="8.8.28.7" name="p3i.Estuary Mod" provider-name="lukefor, phil65, Ichabod Fletchman">
+<addon id="skin.p3i.estuary.mod" version="8.8.28.8" name="p3i.Estuary Mod" provider-name="lukefor, phil65, Ichabod Fletchman">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>
