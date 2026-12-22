@@ -391,7 +391,11 @@ msgctxt "#31080"
 msgid "Ends at"
 msgstr ""
 
-#empty string with id 31081
+#: /xml/Custom_1109_TopBarOverlay.xml
+#. Label to highlight that live stream is being played
+msgctxt "#31081"
+msgid "Live"
+msgstr ""
 
 #: /xml/Custom_1105_MusicOSDSettings.xml
 msgctxt "#31082"
@@ -851,7 +855,147 @@ msgctxt "#31176"
 msgid "Default select action for movie sets on the home screen"
 msgstr ""
 
-#empty strings from id 31177 to 31599
+#empty strings from id 31177 to 31501
+msgctxt "#31502"
+msgid "Show artist bio with Music OSD"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31503"
+msgid "Main menu actions"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31504"
+msgid "Select menu item to display"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31505"
+msgid "Background diffusion"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31506"
+msgid "Display seek bar at bottom of screen"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31507"
+msgid "Main menu order"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31508"
+msgid "Next Recordings"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31509"
+msgid "Random TV Shows"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31510"
+msgid "Unwatched TV Shows/In progress TV shows"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31511"
+msgid "In music visualization do not scale background artist images"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31512"
+msgid "100%"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31513"
+msgid "10%"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31514"
+msgid "20%"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31515"
+msgid "30%"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31516"
+msgid "40%"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31517"
+msgid "50%"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31518"
+msgid "60%"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31519"
+msgid "70%"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31520"
+msgid "80%"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31521"
+msgid "90%"
+msgstr ""
+
+#: /xml/Font.xml
+msgctxt "#31522"
+msgid "Roboto Condensed"
+msgstr ""
+
+#: /xml/Font.xml
+msgctxt "#31523"
+msgid "Roboto Flex"
+msgstr ""
+
+#: /xml/Variables.xml
+msgctxt "#31524"
+msgid "Choose what main menu items are shown and in what order."
+msgstr ""
+
+#: /xml/Variables.xml
+msgctxt "#31525"
+msgid "Select action run for certain main menu items."
+msgstr ""
+
+#: /xml/Variables.xml
+msgctxt "#31526"
+msgid "Choose how categories are displayed as well as which widgets show and in what order."
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31527"
+msgid "Hide episode ratings in wide list"
+msgstr ""
+
+#: /xml/DialogButtonMenu.xml
+msgctxt "#31528"
+msgid "Reboot from eMMC/NAND"
+msgstr ""
+
+#: /xml/DialogButtonMenu.xml
+msgctxt "#31529"
+msgid "Restart Kodi"
+msgstr ""
+
+#empty strings from id 31530 to 31596
 
 #: /xml/DialogPlayerProcessInfo.xml
 #. Label to show the video codec name
@@ -1013,4 +1157,79 @@ msgstr ""
 #: /xml/SkinSettings.xml
 msgctxt "#31679"
 msgid "Classic main menu"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31900"
+msgid "JellyCon - In progress movies"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31901"
+msgid "JellyCon - Recently added movies"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31902"
+msgid "JellyCon - Random movies"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31903"
+msgid "JellyCon - Recommended movies"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31904"
+msgid "JellyCon - Next up"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31905"
+msgid "JellyCon - In progress episodes"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31906"
+msgid "JellyCon - Recently added episodes"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31907"
+msgid "JellyCon - Latest TV shows"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31908"
+msgid "JellyCon - Random TV shows"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31909"
+msgid "JellyCon"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31910"
+msgid "Recommended movies"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31911"
+msgid "Next up"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31912"
+msgid "In progress episodes"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31913"
+msgid "Latest TV shows"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31914"
+msgid "JellyCon - In progress TV shows"
 msgstr ""

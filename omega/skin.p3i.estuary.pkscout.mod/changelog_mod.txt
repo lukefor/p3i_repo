@@ -1,0 +1,7 @@
+[B]8.8.28.1[/B]
+First release: the changes from skin.avdvplus.estuary.pkscout.mod 21.0.10.2 on top of p3i.Estuary 8.8.28
+• JellyCon rows for Movies and TV shows (in progress, recently added, random, recommended, next up, latest, in progress TV shows), and JellyCon as their menu action
+• TV guide always shows All channels, without the channel group row and with channel logos
+• pkscout's configurable main menu order, menu actions and home rows, in both the icon bar and the Classic main menu
+• Recently added channels rows for TV and Radio, with their own toggles
+• Bottom seek bar, background diffusion, Roboto Condensed and Roboto Flex fonts, artist bio, hide episode ratings
