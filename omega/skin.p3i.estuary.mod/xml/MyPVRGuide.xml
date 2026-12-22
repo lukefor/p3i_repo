@@ -8,6 +8,9 @@
 		<include>DefaultBackground</include>
 		<control type="group">
 			<animation effect="fade" start="100" end="0" time="200" tween="sine" condition="$EXP[infodialog_active]">Conditional</animation>
+			<include content="BottomBar">
+				<param name="info_visible" value="true" />
+			</include>
 			<control type="group">
 				<description>Guide Timeline</description>
 				<visible>Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52) | Control.IsVisible(53)</visible>
@@ -20,7 +23,7 @@
 						<left>0</left>
 						<top>-10</top>
 						<width>100%</width>
-						<bottom>336</bottom>
+						<bottom>203</bottom>
 						<texture colordiffuse="E6FFFFFF">dialogs/dialog-bg-nobo.png</texture>
 					</control>
 					<control type="group">
@@ -164,18 +167,18 @@
 							<param name="ruler_width" value="150"/>
 							<param name="ruler_label_width" value="150"/>
 							<param name="channel_width" value="310"/>
-							<param name="scrollbar_top" value="102"/>
+							<param name="scrollbar_top" value="89"/>
 						</include>
 					</control>
 				</control>
 				<control type="group">
-					<bottom>30</bottom>
-					<height>300</height>
+					<bottom>10</bottom>
+					<height>185</height>
 					<control type="image">
 						<top>10</top>
-						<left>30</left>
-						<width>290</width>
-						<height>250</height>
+						<left>65</left>
+						<width>255</width>
+						<height>150</height>
 						<aspectratio align="center" aligny="center">keep</aspectratio>
 						<fadetime>400</fadetime>
 						<texture>$INFO[ListItem.Icon]</texture>
@@ -184,9 +187,10 @@
 						<top>0</top>
 						<left>350</left>
 						<control type="label">
-							<width>70%</width>
+							<right>380</right>
 							<height>30</height>
-							<label>[B]$INFO[ListItem.EpgEventTitle][/B] $INFO[ListItem.Year,([COLOR grey],[/COLOR])]</label>
+							<label>[B]$INFO[ListItem.EpgEventTitle][/B] $INFO[ListItem.Year,([COLOR grey],[/COLOR])]   $VAR[FlagDashLabel][I][COLOR grey]$VAR[SeasonEpisodeLabel][/COLOR]$INFO[ListItem.EpisodeName][/I]</label>
+							<scroll>true</scroll>
 						</control>
 						<control type="label">
 							<top>0</top>
@@ -194,28 +198,14 @@
 							<width>30%</width>
 							<height>30</height>
 							<align>right</align>
-							<label>[COLOR button_focus]$INFO[ListItem.StartTime,[COLOR grey]$LOCALIZE[555]:[/COLOR] ][/COLOR]$INFO[ListItem.EndTime,[COLOR button_focus] - ,[/COLOR]]</label>
-						</control>
-						<control type="label">
-							<top>35</top>
-							<width>60%</width>
-							<height>30</height>
-							<label>$VAR[FlagDashLabel][I][COLOR grey]$VAR[SeasonEpisodeLabel][/COLOR]$INFO[ListItem.EpisodeName,[COLOR white],[/COLOR]][/I]</label>
-						</control>
-						<control type="label">
-							<top>35</top>
-							<right>30</right>
-							<width>40%</width>
-							<height>30</height>
-							<align>right</align>
-							<label>$INFO[ListItem.Genre,[COLOR grey]$LOCALIZE[515]:[/COLOR] ]</label>
+							<label>$INFO[ListItem.StartTime,[COLOR grey]$LOCALIZE[555]:[/COLOR] ]$INFO[ListItem.EndTime, - ]</label>
 						</control>
 					</control>
 					<control type="textbox">
 						<left>350</left>
-						<top>85</top>
+						<top>42</top>
 						<right>30</right>
-						<height>170</height>
+						<height>126</height>
 						<align>justify</align>
 						<label>$INFO[ListItem.Plot]</label>
 						<autoscroll delay="10000" time="3000" repeat="10000">Skin.HasSetting(AutoScroll)</autoscroll>
@@ -226,9 +216,6 @@
 			<include content="TopBar">
 				<param name="breadcrumbs_label" value="$VAR[BreadcrumbsPVRGuideVar]" />
 				<param name="sublabel" value="" />
-			</include>
-			<include content="BottomBar">
-				<param name="info_visible" value="true" />
 			</include>
 			<control type="group">
 				<include>MediaMenuCommon</include>

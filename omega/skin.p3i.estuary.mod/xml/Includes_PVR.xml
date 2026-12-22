@@ -532,7 +532,7 @@
 				<left>0</left>
 				<top>$PARAM[control_top]</top>
 				<right>20</right>
-				<bottom>333</bottom>
+				<bottom>209</bottom>
 				<orientation>$PARAM[control_orientation]</orientation>
 				<pagecontrol>60</pagecontrol>
 				<scrolltime tween="quadratic" easing="out">300</scrolltime>
@@ -550,7 +550,6 @@
 						<height>45</height>
 						<font>font13</font>
 						<label>$INFO[ListItem.Label]</label>
-						<textcolor>button_focus</textcolor>
 						<align>center</align>
 						<aligny>center</aligny>
 					</control>
@@ -562,15 +561,14 @@
 						<font>font12</font>
 						<label>$INFO[ListItem.Label]</label>
 						<textoffsetx>10</textoffsetx>
-						<textcolor>button_focus</textcolor>
 					</control>
 				</rulerlayout>
-				<channellayout height="62" width="$PARAM[channel_width]">
+				<channellayout height="49" width="$PARAM[channel_width]">
 					<control type="label">
 						<left>2</left>
 						<top>-2</top>
 						<width>90</width>
-						<height>60</height>
+						<height>49</height>
 						<font>font32_title</font>
 						<label>$INFO[ListItem.ChannelNumberLabel]</label>
 						<align>center</align>
@@ -578,28 +576,28 @@
 					</control>
 					<control type="image">
 						<left>92</left>
-						<top>4</top>
+						<top>3</top>
 						<width>80</width>
-						<height>50</height>
+						<height>41</height>
 						<aspectratio>keep</aspectratio>
 						<texture>$INFO[ListItem.Icon]</texture>
 					</control>
 					<control type="label" id="1">
 						<left>172</left>
 						<top>-2</top>
-						<height>60</height>
+						<height>49</height>
 						<font>font13</font>
 						<label>$INFO[ListItem.ChannelName]</label>
 						<aligny>center</aligny>
 						<textoffsetx>10</textoffsetx>
 					</control>
 				</channellayout>
-				<focusedchannellayout height="62" width="$PARAM[channel_width]">
+				<focusedchannellayout height="49" width="$PARAM[channel_width]">
 					<control type="label">
 						<left>2</left>
 						<top>-2</top>
 						<width>90</width>
-						<height>60</height>
+						<height>49</height>
 						<font>font32_title</font>
 						<label>$INFO[ListItem.ChannelNumberLabel]</label>
 						<textcolor>button_focus</textcolor>
@@ -608,16 +606,16 @@
 					</control>
 					<control type="image">
 						<left>92</left>
-						<top>4</top>
+						<top>3</top>
 						<width>80</width>
-						<height>50</height>
+						<height>41</height>
 						<aspectratio>keep</aspectratio>
 						<texture>$INFO[ListItem.Icon]</texture>
 					</control>
 					<control type="label" id="1">
 						<left>172</left>
 						<top>-2</top>
-						<height>60</height>
+						<height>49</height>
 						<font>font13</font>
 						<label>$INFO[ListItem.ChannelName]</label>
 						<textcolor>button_focus</textcolor>
@@ -626,24 +624,24 @@
 						<scroll>true</scroll>
 					</control>
 				</focusedchannellayout>
-				<itemlayout height="62" width="60">
+				<itemlayout height="49" width="60">
 					<control type="image" id="2">
 						<width>58</width>
-						<height>58</height>
+						<height>46</height>
 						<texture border="3" fallback="windows/pvr/epg-genres/0.png">$INFO[ListItem.Property(GenreType),windows/pvr/epg-genres/,.png]</texture>
 					</control>
 					<control type="label" id="1">
 						<left>6</left>
 						<top>0</top>
-						<height>36</height>
+						<height>45</height>
 						<aligny>center</aligny>
 						<font>font13</font>
-						<label>$INFO[ListItem.Label]</label>
+						<label>$VAR[GuideMarkerSpaceVar]$INFO[ListItem.Label]</label>
 					</control>
 					<control type="image">
 						<visible>ListItem.IsNew | ListItem.IsPremiere | ListItem.IsFinale | ListItem.IsLive</visible>
 						<left>6</left>
-						<top>35</top>
+						<top>15</top>
 						<width>16</width>
 						<height>16</height>
 						<aspectratio>keep</aspectratio>
@@ -651,30 +649,30 @@
 					</control>
 					<control type="image">
 						<left>6</left>
-						<top>35</top>
+						<top>15</top>
 						<width>16</width>
 						<height>16</height>
 						<texture>$VAR[PVRTimerIcon]</texture>
 						<animation effect="slide" start="0,0" end="19,0" condition="ListItem.IsNew | ListItem.IsPremiere | ListItem.IsFinale | ListItem.IsLive">Conditional</animation>
 					</control>
 				</itemlayout>
-				<focusedlayout height="62" width="60">
+				<focusedlayout height="49" width="60">
 					<control type="image" id="2">
 						<top>2</top>
 						<left>2</left>
 						<width>54</width>
-						<height>54</height>
+						<height>42</height>
 						<texture colordiffuse="button_focus">lists/focus.png</texture>
 						<visible>Control.HasFocus($PARAM[control_id])</visible>
 					</control>
 					<control type="image" id="2">
 						<width>58</width>
-						<height>58</height>
+						<height>46</height>
 						<texture border="8" infill="false" colordiffuse="button_focus">buttons/thumbnail_focused.png</texture>
 					</control>
 					<control type="image" id="2">
 						<width>58</width>
-						<height>58</height>
+						<height>46</height>
 						<top>0</top>
 						<texture border="3" fallback="windows/pvr/epg-genres/0.png">$INFO[ListItem.Property(GenreType),windows/pvr/epg-genres/,.png]</texture>
 						<visible>!Control.HasFocus($PARAM[control_id])</visible>
@@ -682,15 +680,15 @@
 					<control type="label" id="1">
 						<left>6</left>
 						<top>0</top>
-						<height>36</height>
+						<height>45</height>
 						<aligny>center</aligny>
 						<font>font13</font>
-						<label>$INFO[ListItem.Label]</label>
+						<label>$VAR[GuideMarkerSpaceVar]$INFO[ListItem.Label]</label>
 					</control>
 					<control type="image">
 						<visible>ListItem.IsNew | ListItem.IsPremiere | ListItem.IsFinale | ListItem.IsLive</visible>
 						<left>6</left>
-						<top>35</top>
+						<top>15</top>
 						<width>16</width>
 						<height>16</height>
 						<aspectratio>keep</aspectratio>
@@ -698,7 +696,7 @@
 					</control>
 					<control type="image">
 						<left>6</left>
-						<top>35</top>
+						<top>15</top>
 						<width>16</width>
 						<height>16</height>
 						<texture>$VAR[PVRTimerIcon]</texture>
@@ -710,7 +708,7 @@
 				<right>0</right>
 				<top>$PARAM[scrollbar_top]</top>
 				<width>12</width>
-				<bottom>340</bottom>
+				<bottom>210</bottom>
 				<onleft>10</onleft>
 				<onright>10</onright>
 				<orientation>vertical</orientation>

@@ -271,6 +271,13 @@
 			</control>
 		</definition>
 	</include>
+	<!-- keeps the start of a guide entry's title clear of its new/live and timer markers -->
+	<variable name="GuideMarkerSpaceVar">
+		<value condition="$EXP[guide_flag] + $EXP[guide_timer]">      </value>
+		<value condition="$EXP[guide_flag] | $EXP[guide_timer]">   </value>
+	</variable>
+	<expression name="guide_flag">ListItem.IsNew | ListItem.IsPremiere | ListItem.IsFinale | ListItem.IsLive</expression>
+	<expression name="guide_timer">ListItem.HasTimer | ListItem.HasTimerSchedule | ListItem.HasReminder | ListItem.IsRecording | ListItem.HasRecording | ListItem.IsPlayable</expression>
 	<expression name="jellycon_episode">String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(series_id))</expression>
 	<variable name="JellyConWideArtVar">
 		<value condition="!String.IsEmpty(ListItem.Art(tvshow.landscape))">$INFO[ListItem.Art(tvshow.landscape)]</value>
