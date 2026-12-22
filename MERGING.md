@@ -6,8 +6,11 @@ This branch is upstream's `omega/skin.p3i.estuary`, renamed, plus one commit:
   app (`xml/Includes_JellyCon.xml`), and their menu items open JellyCon.
 - TV opens the guide, always on All channels, without the channel group row and
   with channel logos.
-- Rows not used here are switched off with `condition="false"` in `Home.xml`;
-  the recently added channels row is back.
+- The TV home page shows only recently watched channels, in the same style as the
+  JellyCon rows, and the TV menu item uses the guide icon.
+- The CoreELEC logo on the icon bar is a dim one-colour version (less burn-in risk).
+- The Fullscreen button is hidden on the home menu (Back does the same).
+- Rows not used here are switched off with `condition="false"` in `Home.xml`.
 
 To take a new p3i release:
 

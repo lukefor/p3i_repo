@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Home rows for JellyCon, modelled on the Jellyfin Roku app's home screen (sizes, colours and texts are from its source) -->
+<!-- Home rows for JellyCon and TV channels, modelled on the Jellyfin Roku app's home screen (sizes, colours and texts are from its source) -->
 <includes>
 	<include name="JellyConRow">
 		<param name="item_width">484</param>
 		<param name="art">$VAR[JellyConWideArtVar]</param>
+		<param name="art_inset">0</param>
+		<param name="art_height">261</param>
+		<param name="aspect">scale</param>
+		<param name="title">$VAR[JellyConTitleVar]</param>
+		<param name="subtitle">$VAR[JellyConSubtitleVar]</param>
+		<param name="progress">ListItem.PercentPlayed</param>
+		<param name="info_on_click">true</param>
+		<param name="widget_target">videos</param>
+		<param name="sortby"></param>
+		<param name="sortorder">ascending</param>
+		<param name="info_update">0</param>
 		<definition>
 			<control type="group" id="$PARAM[list_id]666">
 				<top>80</top>
@@ -15,7 +26,7 @@
 					<height>90</height>
 					<aligny>center</aligny>
 					<font>font37</font>
-					<label>$PARAM[header]</label>
+					<label>$PARAM[widget_header]</label>
 					<shadowcolor>text_shadow</shadowcolor>
 				</control>
 				<control type="label">
@@ -47,15 +58,21 @@
 				<onleft>9000</onleft>
 				<onright>$PARAM[list_id]</onright>
 				<onback>SetFocus($PARAM[list_id],0,absolute)</onback>
-				<onclick condition="!Container($PARAM[list_id]).ListItem.IsFolder">Action(Info)</onclick>
+				<onclick condition="$PARAM[info_on_click] + !Container($PARAM[list_id]).ListItem.IsFolder">Action(Info)</onclick>
 				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
-				<itemlayout width="$PARAM[item_width]" height="351">
+				<itemlayout width="$PARAM[item_width]" height="351" infoupdate="$PARAM[info_update]">
 					<include content="JellyConTile">
 						<param name="art" value="$PARAM[art]"/>
+						<param name="art_inset" value="$PARAM[art_inset]"/>
+						<param name="art_height" value="$PARAM[art_height]"/>
+						<param name="aspect" value="$PARAM[aspect]"/>
+						<param name="title" value="$PARAM[title]"/>
+						<param name="subtitle" value="$PARAM[subtitle]"/>
+						<param name="progress" value="$PARAM[progress]"/>
 						<param name="focused" value="false"/>
 					</include>
 				</itemlayout>
-				<focusedlayout width="$PARAM[item_width]" height="351">
+				<focusedlayout width="$PARAM[item_width]" height="351" infoupdate="$PARAM[info_update]">
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -66,11 +83,39 @@
 					</control>
 					<include content="JellyConTile">
 						<param name="art" value="$PARAM[art]"/>
+						<param name="art_inset" value="$PARAM[art_inset]"/>
+						<param name="art_height" value="$PARAM[art_height]"/>
+						<param name="aspect" value="$PARAM[aspect]"/>
+						<param name="title" value="$PARAM[title]"/>
+						<param name="subtitle" value="$PARAM[subtitle]"/>
+						<param name="progress" value="$PARAM[progress]"/>
 						<param name="focused" value="Control.HasFocus($PARAM[list_id])"/>
 					</include>
 				</focusedlayout>
-				<content target="videos" limit="25" browse="never">$PARAM[content_path]</content>
+				<content target="$PARAM[widget_target]" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" limit="25" browse="never">$PARAM[content_path]</content>
 			</control>
+		</definition>
+	</include>
+	<include name="ChannelRow">
+		<param name="info_update">0</param>
+		<definition>
+			<include content="JellyConRow">
+				<param name="widget_header" value="$PARAM[widget_header]"/>
+				<param name="content_path" value="$PARAM[content_path]"/>
+				<param name="widget_target" value="$PARAM[widget_target]"/>
+				<param name="sortby" value="$PARAM[sortby]"/>
+				<param name="sortorder" value="$PARAM[sortorder]"/>
+				<param name="list_id" value="$PARAM[list_id]"/>
+				<param name="info_update" value="$PARAM[info_update]"/>
+				<param name="info_on_click" value="false"/>
+				<param name="art" value="$INFO[ListItem.Icon]"/>
+				<param name="art_inset" value="45"/>
+				<param name="art_height" value="171"/>
+				<param name="aspect" value="keep"/>
+				<param name="title" value="$VAR[ChannelTitleVar]"/>
+				<param name="subtitle" value="$VAR[ChannelSubtitleVar]"/>
+				<param name="progress" value="ListItem.Progress"/>
+			</include>
 		</definition>
 	</include>
 	<include name="JellyConTile">
@@ -84,8 +129,11 @@
 					<texture colordiffuse="FF101420">colors/white.png</texture>
 				</control>
 				<control type="image">
-					<height>261</height>
-					<aspectratio>scale</aspectratio>
+					<left>$PARAM[art_inset]</left>
+					<top>$PARAM[art_inset]</top>
+					<right>$PARAM[art_inset]</right>
+					<height>$PARAM[art_height]</height>
+					<aspectratio>$PARAM[aspect]</aspectratio>
 					<texture background="true">$PARAM[art]</texture>
 				</control>
 				<control type="group">
@@ -109,8 +157,8 @@
 					<height>8</height>
 					<texturebg colordiffuse="90000000">colors/white.png</texturebg>
 					<midtexture colordiffuse="FF6867FF">colors/white.png</midtexture>
-					<info>ListItem.PercentPlayed</info>
-					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+					<info>$PARAM[progress]</info>
+					<visible>Integer.IsGreater($PARAM[progress],0)</visible>
 				</control>
 				<control type="label">
 					<left>8</left>
@@ -119,7 +167,7 @@
 					<height>36</height>
 					<aligny>center</aligny>
 					<font>font25_title</font>
-					<label>$VAR[JellyConTitleVar]</label>
+					<label>$PARAM[title]</label>
 					<scroll>$PARAM[focused]</scroll>
 				</control>
 				<control type="label">
@@ -130,7 +178,7 @@
 					<aligny>center</aligny>
 					<font>font23_narrow</font>
 					<textcolor>FF777777</textcolor>
-					<label>$VAR[JellyConSubtitleVar]</label>
+					<label>$PARAM[subtitle]</label>
 					<scroll>$PARAM[focused]</scroll>
 				</control>
 			</control>
@@ -141,6 +189,13 @@
 		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
 		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<variable name="ChannelTitleVar">
+		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="ChannelSubtitleVar">
+		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Label]</value>
 	</variable>
 	<variable name="JellyConTitleVar">
 		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>

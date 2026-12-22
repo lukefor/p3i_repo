@@ -53,19 +53,19 @@
 						<include>WidgetGroupListCommon</include>
 						<pagecontrol>5010</pagecontrol>
 						<include content="JellyConRow" condition="System.AddonIsEnabled(plugin.video.jellycon)">
-							<param name="header" value="Continue Watching"/>
+							<param name="widget_header" value="Continue Watching"/>
 							<param name="content_path" value="plugin://plugin.video.jellycon/?mode=GET_CONTENT&amp;media_type=mixed&amp;sort=none&amp;url=%2FUsers%2F%7Buserid%7D%2FItems%2FResume%3FMediaTypes%3DVideo%26Limit%3D25%26IncludeItemTypes%3DMovie%26Fields%3D%7Bfield_filters%7D%26ImageTypeLimit%3D1&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/>
 							<param name="list_id" value="5110"/>
 						</include>
 						<include content="JellyConRow" condition="System.AddonIsEnabled(plugin.video.jellycon)">
-							<param name="header" value="Recently Added in Movies"/>
+							<param name="widget_header" value="Recently Added in Movies"/>
 							<param name="content_path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=recent_movies&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/>
 							<param name="item_width" value="200"/>
 							<param name="art" value="$INFO[ListItem.Art(poster)]"/>
 							<param name="list_id" value="5120"/>
 						</include>
 						<include content="JellyConRow" condition="System.AddonIsEnabled(plugin.video.jellycon)">
-							<param name="header" value="Random Movies"/>
+							<param name="widget_header" value="Random Movies"/>
 							<param name="content_path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=random_movies&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-random-movies-changed)]"/>
 							<param name="item_width" value="200"/>
 							<param name="art" value="$INFO[ListItem.Art(poster)]"/>
@@ -141,22 +141,22 @@
 						<include>WidgetGroupListCommon</include>
 						<pagecontrol>6010</pagecontrol>
 						<include content="JellyConRow" condition="System.AddonIsEnabled(plugin.video.jellycon)">
-							<param name="header" value="Continue Watching"/>
+							<param name="widget_header" value="Continue Watching"/>
 							<param name="content_path" value="plugin://plugin.video.jellycon/?mode=GET_CONTENT&amp;media_type=mixed&amp;sort=none&amp;url=%2FUsers%2F%7Buserid%7D%2FItems%2FResume%3FMediaTypes%3DVideo%26Limit%3D25%26IncludeItemTypes%3DEpisode%26Fields%3D%7Bfield_filters%7D%26ImageTypeLimit%3D1&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/>
 							<param name="list_id" value="6110"/>
 						</include>
 						<include content="JellyConRow" condition="System.AddonIsEnabled(plugin.video.jellycon)">
-							<param name="header" value="Next Up"/>
+							<param name="widget_header" value="Next Up"/>
 							<param name="content_path" value="plugin://plugin.video.jellycon/?mode=GET_CONTENT&amp;media_type=mixed&amp;sort=none&amp;url=%2FShows%2FNextUp%3FuserId%3D%7Buserid%7D%26Limit%3D24%26Fields%3D%7Bfield_filters%7D%26ImageTypeLimit%3D1&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/>
 							<param name="list_id" value="6120"/>
 						</include>
 						<include content="JellyConRow" condition="System.AddonIsEnabled(plugin.video.jellycon)">
-							<param name="header" value="Recently Added in TV Shows"/>
+							<param name="widget_header" value="Recently Added in TV Shows"/>
 							<param name="content_path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=recent_tvshows&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]"/>
 							<param name="list_id" value="6130"/>
 						</include>
 						<include content="JellyConRow" condition="System.AddonIsEnabled(plugin.video.jellycon)">
-							<param name="header" value="Random TV Shows"/>
+							<param name="widget_header" value="Random TV Shows"/>
 							<param name="content_path" value="plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=random_tvshows&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-random-tvshows-changed)]"/>
 							<param name="item_width" value="200"/>
 							<param name="art" value="$INFO[ListItem.Art(poster)]"/>
@@ -438,7 +438,7 @@
 							<param name="widget_header" value="$LOCALIZE[31148]"/>
 							<param name="list_id" value="12900"/>
 						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
+						<include content="ChannelRow" condition="System.HasPVRAddon">
 							<param name="content_path" value="pvr://channels/tv/*?view=lastplayed"/>
 							<param name="sortby" value="lastplayed"/>
 							<param name="sortorder" value="descending"/>
@@ -477,24 +477,13 @@
 							<param name="list_id" value="12500"/>
 							<param name="item_treshold" value="1"/>
 						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
+						<include content="WidgetListPVR" condition="false">
 							<param name="content_path" value="pvr://search/tv/savedsearches"/>
 							<param name="sortorder" value="descending"/>
 							<param name="sortby" value="date"/>
 							<param name="widget_header" value="$LOCALIZE[19337]"/>
 							<param name="widget_target" value="tvsearch"/>
 							<param name="list_id" value="12600"/>
-						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
-							<param name="content_path" value="pvr://channels/tv/*?view=dateadded"/>
-							<param name="sortby" value="dateadded"/>
-							<param name="sortorder" value="descending"/>
-							<param name="widget_header" value="$LOCALIZE[855]"/>
-							<param name="widget_target" value="tvchannels"/>
-							<param name="item_limit" value="25"/>
-							<param name="list_id" value="12700"/>
-							<param name="info_update" value="5000"/>
-							<param name="label2" value="$INFO[ListItem.DateAdded]"/>
 						</include>
 					</control>
 					<include content="ImageWidget" condition="!System.HasPVRAddon">
@@ -695,27 +684,27 @@
 								<include content="WeatherIconHome" condition="!String.IsEmpty(Weather.Plugin)">
 									<param name="label" value="Window(weather).Property(Current.Wind)" />
 									<param name="texture" value="icons/weather/wind.png" />
-									<param name="header" value="404" />
+									<param name="widget_header" value="404" />
 								</include>
 								<include content="WeatherIconHome" condition="!String.IsEmpty(Weather.Plugin)">
 									<param name="label" value="Window(weather).Property(Current.Humidity)" />
 									<param name="texture" value="icons/weather/humidity.png" />
-									<param name="header" value="406" />
+									<param name="widget_header" value="406" />
 								</include>
 								<include content="WeatherIconHome" condition="!String.IsEmpty(Weather.Plugin)">
 									<param name="label" value="Window(weather).Property(Current.Precipitation)" />
 									<param name="texture" value="icons/weather/rain.png" />
-									<param name="header" value="33021" />
+									<param name="widget_header" value="33021" />
 								</include>
 								<include content="WeatherIconHome" condition="!String.IsEmpty(Weather.Plugin)">
 									<param name="label" value="Window(weather).Property(Today.Sunrise)" />
 									<param name="texture" value="icons/weather/sunrise.png" />
-									<param name="header" value="405" />
+									<param name="widget_header" value="405" />
 								</include>
 								<include content="WeatherIconHome" condition="!String.IsEmpty(Weather.Plugin)">
 									<param name="label" value="Window(weather).Property(Today.Sunset)" />
 									<param name="texture" value="icons/weather/sunset.png" />
-									<param name="header" value="403" />
+									<param name="widget_header" value="403" />
 								</include>
 							</control>
 						</control>
