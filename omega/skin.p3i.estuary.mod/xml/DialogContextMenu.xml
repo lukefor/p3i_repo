@@ -2,6 +2,8 @@
 <window>
 	<defaultcontrol>996</defaultcontrol>
 	<onload condition="Window.IsActive(tvguide)">SetFocus(2996)</onload>
+	<onload condition="Window.IsActive(tvguide) + Integer.IsEqual(Container(2996).NumItems,0)">Dialog.Close(contextmenu)</onload>
+	<onload condition="Window.IsActive(tvguide) + Integer.IsEqual(Container(2996).NumItems,0)">Action(Play)</onload>
 	<include>Animation_DialogPopupOpenClose</include>
 	<coordinates>
 		<left>0</left>
@@ -16,6 +18,7 @@
 			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 			<texture colordiffuse="B0FFFFFF">colors/black.png</texture>
+			<visible>!Window.IsActive(tvguide) | Integer.IsGreater(Container(2996).NumItems,1)</visible>
 		</control>
 		<control type="button">
 			<left>-1920</left>

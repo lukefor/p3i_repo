@@ -184,8 +184,8 @@
 			</control>
 		</definition>
 	</include>
-	<!-- TV guide context menu without Find similar, Add timer and Navigate. Kodi builds the menu as buttons 1001 and up;
-	     these copy their texts and pass the click on to the real button. -->
+	<!-- TV guide context menu without Programme information, Find similar, Add timer and Navigate. Kodi builds the menu as
+	     buttons 1001 and up; these copy their texts and pass the click on to the real button. A single entry runs at once. -->
 	<include name="GuideContextMenu">
 		<control type="grouplist" id="2996">
 			<width>450</width>
@@ -265,8 +265,9 @@
 				<texturefocus colordiffuse="button_focus">lists/focus.png</texturefocus>
 				<texturenofocus colordiffuse="dialog_tint">colors/white.png</texturenofocus>
 				<onclick>SendClick($PARAM[button])</onclick>
+				<onfocus condition="Integer.IsEqual(Container(2996).NumItems,1)">SendClick($PARAM[button])</onfocus>
 				<visible>!String.IsEmpty(Control.GetLabel($PARAM[button]))</visible>
-				<visible>!String.IsEqual(Control.GetLabel($PARAM[button]),$LOCALIZE[19003]) + !String.IsEqual(Control.GetLabel($PARAM[button]),$LOCALIZE[19061]) + !String.IsEqual(Control.GetLabel($PARAM[button]),$LOCALIZE[19326])</visible>
+				<visible>!String.IsEqual(Control.GetLabel($PARAM[button]),$LOCALIZE[19003]) + !String.IsEqual(Control.GetLabel($PARAM[button]),$LOCALIZE[19061]) + !String.IsEqual(Control.GetLabel($PARAM[button]),$LOCALIZE[19326]) + !String.IsEqual(Control.GetLabel($PARAM[button]),$LOCALIZE[19047])</visible>
 			</control>
 		</definition>
 	</include>
