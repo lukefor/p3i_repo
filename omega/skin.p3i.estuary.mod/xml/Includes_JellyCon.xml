@@ -184,6 +184,92 @@
 			</control>
 		</definition>
 	</include>
+	<!-- TV guide context menu without Find similar, Add timer and Navigate. Kodi builds the menu as buttons 1001 and up;
+	     these copy their texts and pass the click on to the real button. -->
+	<include name="GuideContextMenu">
+		<control type="grouplist" id="2996">
+			<width>450</width>
+			<height max="780">auto</height>
+			<onup>2996</onup>
+			<ondown>2996</ondown>
+			<visible>Window.IsActive(tvguide)</visible>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2001"/>
+				<param name="button" value="1001"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2002"/>
+				<param name="button" value="1002"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2003"/>
+				<param name="button" value="1003"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2004"/>
+				<param name="button" value="1004"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2005"/>
+				<param name="button" value="1005"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2006"/>
+				<param name="button" value="1006"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2007"/>
+				<param name="button" value="1007"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2008"/>
+				<param name="button" value="1008"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2009"/>
+				<param name="button" value="1009"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2010"/>
+				<param name="button" value="1010"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2011"/>
+				<param name="button" value="1011"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2012"/>
+				<param name="button" value="1012"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2013"/>
+				<param name="button" value="1013"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2014"/>
+				<param name="button" value="1014"/>
+			</include>
+			<include content="GuideContextMenuItem">
+				<param name="id" value="2015"/>
+				<param name="button" value="1015"/>
+			</include>
+		</control>
+	</include>
+	<include name="GuideContextMenuItem">
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>450</width>
+				<height>65</height>
+				<align>center</align>
+				<label>$INFO[Control.GetLabel($PARAM[button])]</label>
+				<texturefocus colordiffuse="button_focus">lists/focus.png</texturefocus>
+				<texturenofocus colordiffuse="dialog_tint">colors/white.png</texturenofocus>
+				<onclick>SendClick($PARAM[button])</onclick>
+				<visible>!String.IsEmpty(Control.GetLabel($PARAM[button]))</visible>
+				<visible>!String.IsEqual(Control.GetLabel($PARAM[button]),$LOCALIZE[19003]) + !String.IsEqual(Control.GetLabel($PARAM[button]),$LOCALIZE[19061]) + !String.IsEqual(Control.GetLabel($PARAM[button]),$LOCALIZE[19326])</visible>
+			</control>
+		</definition>
+	</include>
 	<expression name="jellycon_episode">String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(series_id))</expression>
 	<variable name="JellyConWideArtVar">
 		<value condition="!String.IsEmpty(ListItem.Art(tvshow.landscape))">$INFO[ListItem.Art(tvshow.landscape)]</value>

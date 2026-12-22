@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<defaultcontrol>996</defaultcontrol>
+	<onload condition="Window.IsActive(tvguide)">SetFocus(2996)</onload>
 	<include>Animation_DialogPopupOpenClose</include>
 	<coordinates>
 		<left>0</left>
@@ -34,6 +35,7 @@
 				<width>450</width>
 				<height>780</height>
 				<texture colordiffuse="dialog_tint">colors/white.png</texture>
+				<visible>!Window.IsActive(tvguide)</visible>
 			</control>
 			<control type="grouplist" id="996">
 				<description>grouplist for context buttons</description>
@@ -42,7 +44,9 @@
 				<width>450</width>
 				<height max="780">auto</height>
 				<usecontrolcoords>true</usecontrolcoords>
+				<visible>!Window.IsActive(tvguide)</visible>
 			</control>
+			<include>GuideContextMenu</include>
 			<include content="UpDownArrows">
 				<param name="container_id" value="996" />
 				<param name="posx" value="201" />
