@@ -184,6 +184,7 @@
 			</control>
 		</definition>
 	</include>
+	<expression name="jellycon_episode">String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(series_id))</expression>
 	<variable name="JellyConWideArtVar">
 		<value condition="!String.IsEmpty(ListItem.Art(tvshow.landscape))">$INFO[ListItem.Art(tvshow.landscape)]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>

@@ -8,6 +8,8 @@ This branch is upstream's `omega/skin.p3i.estuary`, renamed, plus one commit:
   with channel logos.
 - The TV home page shows only recently watched channels, in the same style as the
   JellyCon rows, and the TV menu item uses the guide icon.
+- JellyCon episodes get Go to series and Go to season on the info screen instead of
+  the rating, fanart and artwork buttons.
 - The CoreELEC logo on the icon bar is a dim one-colour version (less burn-in risk).
 - The Fullscreen button is hidden on the home menu (Back does the same).
 - Rows not used here are switched off with `condition="false"` in `Home.xml`.
